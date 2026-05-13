@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- saved from url=(0149)file:///C:/Users/User/Documents/%EC%88%98%EC%84%B1%EB%A9%94%EC%8B%A0%EC%A0%80/Message%20%EB%B0%9B%EC%9D%80%20%ED%8C%8C%EC%9D%BC/cardio_quiz_html.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심뇌혈관질환 예방 퀴즈</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f4f6f9; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { background: #fff; border-radius: 18px; padding: 32px 28px 28px; max-width: 560px; width: 100%; box-shadow: 0 2px 20px rgba(0,0,0,0.09); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .cat-badge { font-size: 12px; font-weight: 700; border-radius: 20px; padding: 3px 13px; }
+  .count { font-size: 13px; color: #aaa; }
+  .progress-bar { height: 4px; background: #f0f0f0; border-radius: 4px; margin-bottom: 22px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+  .question { font-size: 15px; font-weight: 700; color: #111; line-height: 1.7; margin-bottom: 18px; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .opt-btn { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; border: 1.5px solid #e5e7eb; background: #f9fafb; cursor: pointer; text-align: left; font-size: 13px; font-weight: 500; line-height: 1.5; color: #222; transition: all 0.15s; font-family: inherit; }
+  .opt-btn:hover:not(:disabled) { border-color: #aaa; background: #f3f4f6; }
+  .opt-btn:disabled { cursor: default; }
+  .opt-label { min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; background: #e5e7eb; color: #999; }
+  .feedback { border-radius: 10px; padding: 13px 16px; margin-bottom: 18px; }
+  .feedback-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .feedback-text { font-size: 13px; color: #555; line-height: 1.65; }
+  .btn-primary { width: 100%; padding: 13px 0; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
+  .btn-primary:disabled { opacity: 0.35; cursor: default; }
+
+  /* 인트로 */
+  .intro { text-align: center; padding: 16px 0 28px; }
+  .intro-icon { font-size: 56px; margin-bottom: 14px; }
+  .intro h1 { font-size: 21px; font-weight: 800; color: #111; margin-bottom: 8px; }
+  .intro p { font-size: 14px; color: #888; line-height: 1.75; margin-bottom: 24px; }
+  .cat-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+
+  /* 결과 */
+  .result { text-align: center; padding: 12px 0 20px; }
+  .result-icon { font-size: 50px; margin-bottom: 10px; }
+  .result h2 { font-size: 19px; font-weight: 800; color: #111; margin-bottom: 4px; }
+  .result-sub { font-size: 13px; color: #888; margin-bottom: 20px; }
+  .result-score { font-size: 50px; font-weight: 800; color: #111; line-height: 1; }
+  .result-score span { font-size: 20px; color: #aaa; }
+  .result-pct { font-size: 26px; font-weight: 700; margin: 4px 0 10px; }
+  .grade-badge { display: inline-block; border-radius: 20px; padding: 4px 18px; font-size: 13px; font-weight: 700; }
+  .review { border-top: 1px solid #f0f0f0; padding: 18px 0; margin: 18px 0 0; }
+  .review-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 11px; }
+  .review-icon { font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+  .review-cat { font-size: 11px; font-weight: 700; border-radius: 10px; padding: 1px 8px; margin-right: 5px; }
+  .review-q { font-size: 12px; color: #555; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card" id="app"><div class="intro">
+    <div class="intro-icon">🫀</div>
+    <h1>심뇌혈관질환 예방 퀴즈</h1>
+    <p>심뇌혈관질환 예방을 위한 건강 상식을 확인해 보세요.<br>총 10문항 · 객관식 4지선다</p>
+    <div class="cat-list"><span class="cat-badge" style="color:#16a34a;background:#16a34a18;border:1px solid #16a34a40">🥗 건강생활수칙</span><span class="cat-badge" style="color:#dc2626;background:#dc262618;border:1px solid #dc262640">❌ 잘못된 상식</span><span class="cat-badge" style="color:#2563eb;background:#2563eb18;border:1px solid #2563eb40">🛡️ 올바른 예방법</span><span class="cat-badge" style="color:#ea580c;background:#ea580c18;border:1px solid #ea580c40">🚨 응급 대처</span><span class="cat-badge" style="color:#7c3aed;background:#7c3aed18;border:1px solid #7c3aed40">💊 치료 및 관리</span></div>
+    <button class="btn-primary" style="background:#2563eb" onclick="startQuiz()">퀴즈 시작하기 →</button>
+  </div></div>
+
+<script>
+const CATS = {
+  "🥗 건강생활수칙": "#16a34a",
+  "❌ 잘못된 상식":   "#dc2626",
+  "🛡️ 올바른 예방법": "#2563eb",
+  "🚨 응급 대처":    "#ea580c",
+  "💊 치료 및 관리": "#7c3aed",
+};
+
+const QS = [
+  { c:"🥗 건강생활수칙", q:"심뇌혈관질환 예방을 위한 올바른 식습관은 무엇인가요?", o:["나트륨 섭취를 줄이고 채소·과일을 충분히 먹는다","단백질 보충을 위해 붉은 육류를 매일 섭취한다","포화지방이 많은 음식도 운동하면 괜찮다","저녁 식사를 굶으면 혈압이 자연히 낮아진다"], a:0, e:"나트륨 과다 섭취는 고혈압의 주요 원인입니다. 하루 나트륨 권장량은 2,000mg(소금 5g) 이하이며, 채소·과일의 칼륨은 나트륨 배출을 도와 혈압 조절에 효과적입니다." },
+  { c:"🥗 건강생활수칙", q:"심뇌혈관질환 예방에 가장 권장되는 신체활동은?", o:["주 1회 고강도 운동 2시간 집중","중등도 유산소 운동을 주 5회, 하루 30분 이상","격렬한 운동은 심장에 부담이 되므로 안정을 취한다","운동 효과는 개인차가 커서 심혈관 질환과 무관하다"], a:1, e:"WHO와 국내 지침 모두 중등도 유산소 운동(빠르게 걷기, 자전거 등)을 주 150분 이상 권장합니다. 규칙적인 운동은 혈압·혈당·체중을 조절하고 심혈관 위험을 크게 낮춥니다." },
+  { c:"❌ 잘못된 상식", q:"고혈압 약에 대한 올바른 설명은 무엇인가요?", o:["혈압이 정상으로 돌아오면 스스로 복용을 중단해도 된다","혈압약은 한번 먹으면 평생 먹어야 하므로 최대한 늦게 시작해야 한다","의사 지시에 따라 꾸준히 복용하는 것이 중요하며, 임의 중단은 위험하다","혈압약은 혈압을 지나치게 낮춰 오히려 건강에 해롭다"], a:2, e:"고혈압 약을 임의로 중단하면 혈압이 급격히 오르며 뇌졸중·심근경색 위험이 높아집니다. '평생 복용'은 오해이며, 생활습관 개선으로 의사 판단하에 감량·중단이 가능한 경우도 있습니다." },
+  { c:"❌ 잘못된 상식", q:"다음 중 심뇌혈관질환에 대한 잘못된 상식은?", o:["당뇨병은 심뇌혈관질환의 주요 위험 요인이다","젊고 마른 사람도 고혈압이나 고지혈증이 생길 수 있다","증상이 없으면 혈압·혈당이 높아도 당장 치료할 필요가 없다","흡연은 심근경색 및 뇌졸중 위험을 크게 높인다"], a:2, e:"고혈압·고혈당·고지혈증은 '침묵의 살인자'로 불립니다. 증상이 없어도 혈관은 지속적으로 손상되며, 어느 날 갑자기 심근경색·뇌졸중으로 이어질 수 있어 조기 치료와 관리가 필수입니다." },
+  { c:"🛡️ 올바른 예방법", q:"심뇌혈관질환 예방을 위한 적정 혈압 기준은?", o:["140/90 mmHg 미만이면 정상이므로 관리가 불필요하다","수축기 120 mmHg 미만, 이완기 80 mmHg 미만이 정상이다","나이가 들수록 혈압이 높아지는 것은 자연스러운 현상이다","혈압은 아침보다 저녁에 재는 것이 정확하다"], a:1, e:"정상 혈압은 120/80 mmHg 미만입니다. 120~139/80~89는 고혈압 전단계로 생활습관 개선이 필요하며, 140/90 이상은 고혈압으로 진단됩니다. 나이가 든다고 높은 혈압이 정상인 것은 아닙니다." },
+  { c:"🛡️ 올바른 예방법", q:"심뇌혈관질환 예방에 도움이 되지 않는 행동은?", o:["금연 및 간접흡연 피하기","스트레스 관리를 위한 명상·충분한 수면","혈압·혈당·콜레스테롤 정기 측정","피로 회복을 위해 고단백 에너지 음료를 매일 섭취"], a:3, e:"에너지 음료에는 카페인·당분·나트륨이 과다하게 들어 있어 혈압 상승과 심장 리듬 이상을 유발할 수 있습니다. 금연, 스트레스 관리, 정기 검진은 심뇌혈관질환 예방의 핵심 수칙입니다." },
+  { c:"🚨 응급 대처", q:"뇌졸중의 대표 증상을 빠르게 확인하는 'FAST'에서 'A'가 의미하는 것은?", o:["Artery (동맥 확인)","Arm weakness (팔 마비·힘 빠짐)","Acute pain (급성 통증)","Anxiety (불안감)"], a:1, e:"FAST는 뇌졸중 증상 확인법입니다. F(Face drooping, 안면 마비), A(Arm weakness, 팔 마비), S(Speech difficulty, 언어 장애), T(Time to call 119, 즉시 신고). 이 증상이 나타나면 즉시 119에 신고해야 합니다." },
+  { c:"🚨 응급 대처", q:"심근경색이 의심될 때 가장 올바른 대처법은?", o:["통증이 가라앉을 때까지 안정을 취하며 기다린다","즉시 119에 신고하고 최대한 빨리 병원으로 이동한다","물을 많이 마시고 혈액순환을 위해 걸어다닌다","자가용으로 이동하는 것이 구급차보다 빠르므로 직접 병원에 간다"], a:1, e:"심근경색의 골든타임은 2시간 이내입니다. 119를 통해 이동하면 병원 도착 전부터 응급처치가 가능하고 빠른 치료실 연결이 됩니다. 자가용 이동은 처치 지연과 운전 중 위험을 초래할 수 있습니다." },
+  { c:"💊 치료 및 관리", q:"고지혈증(이상지질혈증) 관리에 대한 올바른 설명은?", o:["콜레스테롤은 음식으로만 조절되므로 약은 필요 없다","LDL(나쁜) 콜레스테롤을 낮추고 HDL(좋은) 콜레스테롤을 높이는 것이 중요하다","콜레스테롤 수치가 높아도 증상이 없으면 치료하지 않아도 된다","콜레스테롤 약은 간에 무조건 해로우므로 복용을 피해야 한다"], a:1, e:"LDL 콜레스테롤은 혈관 벽에 쌓여 동맥경화를 유발하고, HDL은 혈관 청소 역할을 합니다. 고지혈증은 증상 없이 진행되므로 정기 검사와 필요 시 약물치료가 중요하며, 스타틴 계열 약물은 의사 지시 하에 안전하게 사용됩니다." },
+  { c:"💊 치료 및 관리", q:"심뇌혈관질환 예방을 위한 정기 건강검진에 대한 올바른 설명은?", o:["가족력이 없으면 40대 이전에는 검진이 불필요하다","혈압·혈당·콜레스테롤 수치는 증상이 없어도 정기적으로 확인해야 한다","건강검진은 60세 이후부터 받는 것이 효율적이다","한 번 정상 판정을 받으면 5년에 한 번 검사로 충분하다"], a:1, e:"심뇌혈관질환의 주요 위험인자(고혈압·당뇨·고지혈증)는 대부분 증상이 없습니다. 국가건강검진을 통해 20세 이상은 2년마다, 고위험군은 더 자주 혈압·혈당·콜레스테롤을 확인하는 것이 권장됩니다." },
+];
+
+let state = { screen: "intro", cur: 0, sel: null, confirmed: false, score: 0, answers: [] };
+
+function render() {
+  const app = document.getElementById("app");
+  if (state.screen === "intro") { app.innerHTML = renderIntro(); return; }
+  if (state.screen === "result") { app.innerHTML = renderResult(); return; }
+  app.innerHTML = renderQuiz();
+}
+
+function renderIntro() {
+  const cats = Object.entries(CATS).map(([c, col]) =>
+    `<span class="cat-badge" style="color:${col};background:${col}18;border:1px solid ${col}40">${c}</span>`
+  ).join("");
+  return `<div class="intro">
+    <div class="intro-icon">🫀</div>
+    <h1>심뇌혈관질환 예방 퀴즈</h1>
+    <p>심뇌혈관질환 예방을 위한 건강 상식을 확인해 보세요.<br>총 10문항 · 객관식 4지선다</p>
+    <div class="cat-list">${cats}</div>
+    <button class="btn-primary" style="background:#2563eb" onclick="startQuiz()">퀴즈 시작하기 →</button>
+  </div>`;
+}
+
+function renderQuiz() {
+  const q = QS[state.cur];
+  const col = CATS[q.c];
+  const pct = (state.cur / QS.length) * 100;
+  const opts = q.o.map((opt, i) => {
+    let bg = "#f9fafb", border = "1.5px solid #e5e7eb", color = "#222", lblBg = "#e5e7eb", lblCol = "#999";
+    if (state.confirmed) {
+      if (i === q.a) { bg=`${col}10`; border=`1.5px solid ${col}`; color=col; lblBg=col; lblCol="#fff"; }
+      else if (i === state.sel && i !== q.a) { bg="#fff1f1"; border="1.5px solid #ef4444"; color="#b91c1c"; }
+    } else if (state.sel === i) {
+      bg=`${col}10`; border=`1.5px solid ${col}`; color=col; lblBg=col; lblCol="#fff";
+    }
+    const disabled = state.confirmed ? "disabled" : "";
+    return `<button class="opt-btn" style="background:${bg};border:${border};color:${color}" onclick="selectOpt(${i})" ${disabled}>
+      <span class="opt-label" style="background:${lblBg};color:${lblCol}">${String.fromCharCode(65+i)}</span>${opt}
+    </button>`;
+  }).join("");
+
+  let feedback = "";
+  if (state.confirmed) {
+    const ok = state.sel === q.a;
+    feedback = `<div class="feedback" style="background:${ok?"#f0fdf4":"#fff7ed"};border:1px solid ${ok?"#bbf7d0":"#fed7aa"}">
+      <div class="feedback-title" style="color:${ok?"#16a34a":"#c2410c"}">${ok?"✅ 정답입니다!":"❌ 오답입니다. 정답은 ["+String.fromCharCode(65+q.a)+"]"}</div>
+      <div class="feedback-text">${q.e}</div>
+    </div>`;
+  }
+
+  const btnLabel = !state.confirmed ? "확인" : state.cur+1 >= QS.length ? "결과 보기 🎉" : "다음 문제 →";
+  const btnDisabled = (!state.confirmed && state.sel === null) ? "disabled" : "";
+  const btnFn = !state.confirmed ? "confirmAns()" : "nextQ()";
+
+  return `
+    <div class="top-bar">
+      <span class="cat-badge" style="color:${col};background:${col}18;border:1px solid ${col}40">${q.c}</span>
+      <span class="count">${state.cur+1} / ${QS.length}</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+    <p class="question">${q.q}</p>
+    <div class="options">${opts}</div>
+    ${feedback}
+    <button class="btn-primary" style="background:${col}" onclick="${btnFn}" ${btnDisabled}>${btnLabel}</button>`;
+}
+
+function renderResult() {
+  const pct = Math.round((state.score / QS.length) * 100);
+  const g = pct>=90?{l:"매우 우수",e:"🏆",c:"#16a34a"}:pct>=70?{l:"양호",e:"👍",c:"#2563eb"}:pct>=50?{l:"보통",e:"📚",c:"#f59e0b"}:{l:"분발 필요",e:"💪",c:"#dc2626"};
+  const items = QS.map((q, i) => {
+    const col = CATS[q.c];
+    const ok = state.answers[i]?.correct;
+    return `<div class="review-item">
+      <span class="review-icon">${ok?"✅":"❌"}</span>
+      <div><span class="review-cat" style="color:${col};background:${col}18">${q.c}</span><span class="review-q">${q.q}</span></div>
+    </div>`;
+  }).join("");
+  return `<div class="result">
+    <div class="result-icon">${g.e}</div>
+    <h2>퀴즈 완료!</h2>
+    <p class="result-sub">심뇌혈관질환 예방 퀴즈</p>
+    <div class="result-score">${state.score}<span> / ${QS.length}</span></div>
+    <div class="result-pct" style="color:${g.c}">${pct}점</div>
+    <span class="grade-badge" style="color:${g.c};background:${g.c}18;border:1px solid ${g.c}40">${g.l}</span>
+  </div>
+  <div class="review">${items}</div>
+  <button class="btn-primary" style="background:#2563eb;margin-top:4px" onclick="retry()">다시 풀기</button>`;
+}
+
+function startQuiz() { state.screen = "quiz"; render(); }
+function selectOpt(i) { if (state.confirmed) return; state.sel = i; render(); }
+function confirmAns() {
+  if (state.sel === null) return;
+  const correct = state.sel === QS[state.cur].a;
+  state.confirmed = true;
+  state.answers.push({ sel: state.sel, correct });
+  if (correct) state.score++;
+  render();
+}
+function nextQ() {
+  if (state.cur + 1 >= QS.length) { state.screen = "result"; render(); return; }
+  state.cur++; state.sel = null; state.confirmed = false; render();
+}
+function retry() { state = { screen: "intro", cur: 0, sel: null, confirmed: false, score: 0, answers: [] }; render(); }
+
+render();
+</script>
+
+
+</body></html>
